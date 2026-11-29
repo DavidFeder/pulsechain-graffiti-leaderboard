@@ -1,6 +1,8 @@
 // Beacon API is proxied through Vercel at /api/beacon* (see vercel.json)
 // and through Vite's dev server proxy locally (see vite.config.ts).
-// Same-origin paths keep CSP connect-src on 'self' and avoid CORS.
+// /api/beacon is the official PulseChain beacon API (rpc-beacon.pulsechain.com).
+// /api/beacon-fallback is PublicNode. Same-origin paths keep CSP connect-src
+// on 'self' and avoid CORS.
 export const BEACON_API_ENDPOINTS = ['/api/beacon', '/api/beacon-fallback'] as const
 
 export const WINDOW_SIZE = 500

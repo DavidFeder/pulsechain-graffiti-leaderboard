@@ -25,10 +25,12 @@ const beaconProxy = {
     rewrite: (path: string) => path.replace(/^\/api\/beacon-fallback/, ''),
   }),
   // Trailing slash: do not treat `/api/beacon-fallback` as `/api/beacon`.
+  // Official PulseChain consensus API. rpc.pulsechain.com is execution JSON-RPC
+  // only and does not serve these beacon REST paths.
   '/api/beacon/': restrictBeaconProxy({
-    target: 'https://rpc-pulsechain.g4mm4.io',
+    target: 'https://rpc-beacon.pulsechain.com',
     changeOrigin: true,
-    rewrite: (path: string) => path.replace(/^\/api\/beacon/, '/beacon-api'),
+    rewrite: (path: string) => path.replace(/^\/api\/beacon/, ''),
   }),
 }
 

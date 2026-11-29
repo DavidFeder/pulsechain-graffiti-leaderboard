@@ -54,7 +54,7 @@ The Vite dev server proxies `/api/beacon` and `/api/beacon-fallback` so local de
   - Full 500-slot window of raw records → correct incremental updates
 
 - **Same-origin proxy**  
-  Browser calls `/api/beacon/*` (g4mm4) with automatic failover to `/api/beacon-fallback/*` (PublicNode). Rewrites are limited to `eth/v1/beacon/headers/head` and `eth/v2/beacon/blocks/:slot`. Vite uses a trailing slash on `/api/beacon/` so it cannot prefix-match the fallback path. That avoids CORS, keeps CSP `connect-src` on `'self'`, and is not an open proxy.
+  Browser calls `/api/beacon/*` (official PulseChain beacon API at `https://rpc-beacon.pulsechain.com`) with automatic failover to `/api/beacon-fallback/*` (PublicNode). Rewrites are limited to `eth/v1/beacon/headers/head` and `eth/v2/beacon/blocks/:slot`. Vite uses a trailing slash on `/api/beacon/` so it cannot prefix-match the fallback path. That avoids CORS, keeps CSP `connect-src` on `'self'`, and is not an open proxy. `https://rpc.pulsechain.com` is the execution JSON-RPC and does not serve this beacon API.
 
 - **Web Worker**  
   Counting and sorting run off the main thread.
@@ -71,7 +71,7 @@ The Vite dev server proxies `/api/beacon` and `/api/beacon-fallback` so local de
 
 - Vite + React 18 + TypeScript + Tailwind CSS
 - `@vitejs/plugin-react-swc` for fast builds
-- Vercel (hosting + analytics + edge proxy, with PublicNode beacon failover)
+- Vercel (hosting + analytics + edge proxy, official PulseChain beacon API with PublicNode failover)
 - Vitest for decode / aggregation / cache / retry unit tests
 - Pure client-side — no custom backend
 
