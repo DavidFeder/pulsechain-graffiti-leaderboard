@@ -10,11 +10,11 @@
     },
     {
       "source": "/api/beacon/eth/v1/beacon/headers/head",
-      "destination": "https://rpc-pulsechain.g4mm4.io/beacon-api/eth/v1/beacon/headers/head"
+      "destination": "https://rpc-beacon.pulsechain.com/eth/v1/beacon/headers/head"
     },
     {
       "source": "/api/beacon/eth/v2/beacon/blocks/:slot(\\d+)",
-      "destination": "https://rpc-pulsechain.g4mm4.io/beacon-api/eth/v2/beacon/blocks/:slot"
+      "destination": "https://rpc-beacon.pulsechain.com/eth/v2/beacon/blocks/:slot"
     }
   ],
   "headers": [
